@@ -11,8 +11,8 @@ Learning IT skills and getting hands-on experience by building a lab at home and
 
 ## Progress
 
-- [ ] Linux and server basics
-- [ ] Networking
+- [x] Linux and server basics
+- [x] Networking
 - [ ] Windows domain
 - [ ] Python and Git
 - [ ] AWS
