@@ -47,6 +47,41 @@ Made the `Staff` OU, the user `jdoe` and the security group `Sales`.
 
 Shared `C:\Shares\Sales`, gave `Sales` Modify permission and mapped it as drive S: with Group Policy.
 
+**Step 9:** Reset a password
+
+Reset `jdoe`'s password in Active Directory Users and Computers and forced a change at next sign-in.
+
+**Step 10:** Locked and unlocked an account
+
+Set the lockout threshold to 3 in the Default Domain Policy, locked `jdoe` out with wrong passwords, then unlocked it.
+
+```
+gpupdate /force
+```
+
+**Step 11:** Disabled a leaver
+
+Disabled `jdoe` and removed it from `Sales`. Re-enabled it afterwards for testing.
+
+**Step 12:** Broke and fixed DHCP
+
+Deactivated the scope, saw CLIENT01 get a `169.254` address, then activated it and renewed.
+
+```
+ipconfig /release
+ipconfig /renew
+```
+
+**Step 13:** Broke and fixed DNS
+
+Stopped the DNS service. Ping by IP still worked but name lookup failed. Started the service again.
+
+```
+ipconfig /flushdns
+ping 10.0.0.10
+nslookup dc01.lab.local
+```
+
 ## What went wrong
 
 **Problem:** `ping 8.8.8.8` gave "destination host unreachable".
@@ -74,4 +109,4 @@ ipconfig /renew
 
 ## What I learned
 
-Built a small domain from scratch and saw how DNS, DHCP, groups and Group Policy work together, and how to trace a network fault through the route table.
+Built a small domain from scratch and saw how DNS, DHCP, groups and Group Policy work together, and how to trace a network fault through the route table. Practised common help desk tasks, and learned that a `169.254` address points to DHCP, while a working ping with a failed lookup points to DNS.
