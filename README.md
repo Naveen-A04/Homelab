@@ -13,7 +13,7 @@ Learning IT skills and getting hands-on experience by building a lab at home and
 
 - [x] Linux and server basics
 - [x] Networking
-- [ ] Windows domain
+- [x] Windows domain
 - [ ] Python and Git
 - [ ] AWS
 - [ ] Docker and CI/CD
